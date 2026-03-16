@@ -15,11 +15,11 @@
     "source=heartbeat-workspace-${devcontainerId},target=/workspace,type=volume",
     "source=heartbeat-config-${devcontainerId},target=/home/node/.claude,type=volume",
     "source=heartbeat-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
-    "source=${localEnv:HOME}/.config/gh,target=/home/node/.config/gh,type=bind,readonly"
   ],
   "containerEnv": {
     "CLAUDE_CONFIG_DIR": "/home/node/.claude",
-    "NODE_OPTIONS": "--max-old-space-size=4096"
+    "NODE_OPTIONS": "--max-old-space-size=4096",
+    "GH_TOKEN": "${localEnv:GH_TOKEN}"
   },
   "postCreateCommand": "gh auth setup-git && cd /workspace && git clone https://github.com/testaco/hello-world-agent.git . && git config user.email agent@heartbeat && git config user.name Heartbeat-Agent",
   "postStartCommand": "sudo /usr/local/bin/init-firewall.sh",
